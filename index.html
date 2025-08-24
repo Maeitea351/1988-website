@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="icon" type="favicon.png" href="favicon.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store - 1988</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #0a0a0a;
+      color: white;
+    }
+    header {
+      background-color: #111;
+      padding: 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+      letter-spacing: 2px;
+    }
+    nav {
+      margin-top: 10px;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .hero {
+      background: url('snowfall.gif') no-repeat center center;
+      background-size: cover;
+      height: 60vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .hero h2 {
+      font-size: 3em;
+      text-transform: uppercase;
+      letter-spacing: 5px;
+    }
+    .products {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      padding: 20px;
+    }
+    .product {
+      background-color: #222;
+      margin: 10px;
+      padding: 20px;
+      width: 30%;
+      text-align: center;
+      border-radius: 10px;
+      transition: transform 0.3s;
+    }
+    .product:hover {
+      transform: scale(1.05);
+    }
+    .product img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    footer {
+      background-color: #111;
+      padding: 20px;
+      text-align: center;
+    }
+    footer a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+
+  <h1>1988 Store</h1>
+  <nav>
+
+  <a href="index.html">Home</a>
+  <a href="shop.html">Shop</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>coming soon!</h2>
+</section>
+
+<section class="products">
+  <div class="product">
+    <img src="failinimi.jpg" alt="Product 1">
+    <h3>Laiad puksid</h3>
+    <p>€ 39.99</p>
+    <button onclick="addToCart('Laiad puksid', 39.99, 'failinimi.jpg')">Lisa korvi</button>
+  </div>
+  <div class="product">
+    <img src="pusa.jpg" alt="Product 2">
+    <h3>pusa</h3>
+    <p>€59.99</p>
+    <button onclick="addToCart('Pusa', 59.99, 'pusa.jpg')">Lisa korvi</button>
+  </div>
+  <div class="product">
+    <img src="sark.jpg" alt="Product 3">
+    <h3>Lai sark</h3>
+    <p>€14.99</p>
+    <button onclick="addToCart('Lai särk', 14.99, 'sark.jpg')">Lisa korvi</button>
+  </div>
+</section>
+
+</body>
+</html>
+
+1988-Website
+│
+├─ index.html      ← your main page
+├─ shop.html       ← your shop page
+├─ contact.html    ← your contact page
+├─ style.css       ← your styles
+├─ product1.jpg
+├─ product2.jpg
+└─ snowfall.gif
+
+<style>
+  /* Floating Cart Button */
+  .cart-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #ffffff;
+    color: white;
+    padding: 12px;
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    z-index: 1000;
+    transition: background 0.3s;
+  }
+  .cart-toggle:hover {
+    background: #000000;
+  }
+
+  /* Cart Panel */
+  .cart {
+    position: fixed;
+    top: 0;
+    right: -320px;
+    width: 320px;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.95);
+    color: white;
+    padding: 20px;
+    transition: right 0.4s ease;
+    overflow-y: auto;
+    z-index: 999;
+  }
+  .cart.open {
+    right: 0;
+  }
+  .cart h3 {
+    margin-top: 0;
+    text-align: center;
+    border-bottom: 1px solid #444;
+    padding-bottom: 10px;
+  }
+
+  /* Cart Items */
+  .cart-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #333;
+  }
+  .cart-item img {
+    width: 50px;
+    height: 50px;
+    border-radius: 6px;
+    object-fit: cover;
+  }
+  .item-details {
+    flex: 1;
+  }
+  .item-details h4 {
+    margin: 0;
+    font-size: 0.95em;
+  }
+  .item-details p {
+    margin: 3px 0 0;
+    color: #ff9800;
+    font-weight: bold;
+  }
+
+  /* Quantity Buttons */
+  .qty-controls {
+    display: flex;
+    gap: 5px;
+  }
+  .qty-btn {
+    background: #555;
+    border: none;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8em;
+  }
+  .qty-btn:hover {
+    background: #777;
+  }
+
+  /* Checkout */
+  .cart-total {
+    text-align: right;
+    font-size: 1.1em;
+    margin-top: 15px;
+  }
+  .checkout-btn {
+    background: #4CAF50;
+    border: none;
+    color: white;
+    padding: 10px;
+    width: 100%;
+    border-radius: 6px;
+    margin-top: 10px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .checkout-btn:hover {
+    background: #45a049;
+  }
+</style>
+
+<!-- Floating Cart Button -->
+<div class="cart-toggle" onclick="toggleCart()">🛒</div>
+
+<!-- Slide-in Cart -->
+<div class="cart" id="cart">
+  <h3>Your Cart</h3>
+  <div id="cart-items"></div>
+  <p class="cart-total"><strong>Total:</strong> €<span id="cart-total">0.00</span></p>
+  <button class="checkout-btn" onclick="checkout()">Checkout</button>
+</div>
+
+<script>
+  let cart = [];
+
+  function toggleCart() {
+    document.getElementById('cart').classList.toggle('open');
+  }
+
+  function addToCart(name, price, img) {
+    const existingItem = cart.find(item => item.name === name);
+    if (existingItem) {
+      existingItem.qty++;
+    } else {
+      cart.push({ name, price, img, qty: 1 });
+    }
+    updateCart();
+  }
+
+  function changeQty(index, amount) {
+    cart[index].qty += amount;
+    if (cart[index].qty <= 0) {
+      cart.splice(index, 1);
+    }
+    updateCart();
+  }
+
+  function updateCart() {
+    const cartItemsDiv = document.getElementById('cart-items');
+    cartItemsDiv.innerHTML = '';
+    let total = 0;
+
+    cart.forEach((item, index) => {
+      total += item.price * item.qty;
+      cartItemsDiv.innerHTML += `
+        <div class="cart-item">
+          <img src="${item.img}" alt="${item.name}">
+          <div class="item-details">
+            <h4>${item.name}</h4>
+            <p>€${item.price.toFixed(2)}</p>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${index}, -1)">−</button>
+            ${item.qty}
+            <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+          </div>
+        </div>
+      `;
+    });
+
+    document.getElementById('cart-total').textContent = total.toFixed(2);
+  }
+
+  function checkout() {
+    if (cart.length === 0) {
+      alert("Your cart is empty!");
+    } else {
+      alert("Proceeding to checkout...");
+    }
+  }
+</script>
+<!-- Lisa oma HTML-i <body> sisse -->
+<div class="search-container">
+    <i class="fas fa-search"></i>
+    <input type="text" placeholder="Otsi...">
+</div>
+
+<!-- Lisa oma CSS-i -->
+<style>
+.search-container {
+    position: fixed; /* jääb kogu aeg samasse kohta */
+    top: 15px;       /* kaugus ülevalt */
+    left: 15px;      /* kaugus vasakult */
+    display: flex;
+    align-items: center;
+    background-color: #222;
+    padding: 6px 10px;
+    border-radius: 20px;
+    z-index: 1000; /* et oleks kõige peal */
+}
+
+.search-container input {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    padding-left: 5px;
+    font-size: 14px;
+}
+
+.search-container i {
+    color: #aaa;
+}
+</style>
+
+<!-- Font Awesome ikoonide jaoks -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Otsinguriba -->
+<div class="search-container">
+    <i class="fas fa-search"></i>
+    <input type="text" id="searchInput" placeholder="Otsi..." onkeyup="searchProducts()">
+</div>
+
+<style>
+.search-container {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    display: flex;
+    align-items: center;
+    background-color: #222;
+    padding: 6px 10px;
+    border-radius: 20px;
+    z-index: 1000;
+}
+
+.search-container input {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    padding-left: 5px;
+    font-size: 14px;
+}
+
+.search-container i {
+    color: #aaa;
+}
+</style>
+
+<script>
+function searchProducts() {
+    let input = document.getElementById('searchInput').value.toLowerCase();
+    let products = document.querySelectorAll('.product');
+
+    products.forEach(product => {
+        let name = product.querySelector('h3').textContent.toLowerCase();
+        if (name.includes(input)) {
+            product.style.display = "block";
+        } else {
+            product.style.display = "none";
+        }
+    });
+}
+</script>
+<style>
+.product button {
+  background: #ffffff;
+  border: none;
+  color: rgb(0, 0, 0);
+  padding: 10px;
+  width: 100%;
+  border-radius: 6px;
+  margin-top: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.product button:hover {
+  background: #ffae00d8;
+}
+</style>
+<footer>
+  <p>Follow us on</p>
+  <div class="social-links">
+    <a href="https://www.instagram.com/kxn3333/?next=%2F" target="_blank">
+      <i class="fa-brands fa-instagram"></i> Instagram
+    </a>
+    <a href="https://www.tiktok.com/@kxn3333" target="_blank">
+      <i class="fa-brands fa-tiktok"></i> TikTok
+    </a>
+  </div>
+
+  <form>
+    <input type="email" placeholder="Subscribe to our newsletter">
+    <button type="submit">Subscribe</button>
+  </form>
+</footer>
+
+<!-- Font Awesome ikoonide jaoks (vajalik ikoonide kuvamiseks) -->
+<link rel="stylesheet"
+ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
